@@ -1,4 +1,5 @@
 export interface IResProduct {
+  data: IResProduct[]
   id: number
   photo: string
   title: string
