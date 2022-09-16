@@ -1,6 +1,6 @@
-import React from 'react';
-import { Counter } from './components/Counter';
-import ProductsScreen from './components/ProductScreen/Products';
+import React from "react"
+import { Counter } from "./components/Counter"
+import ProductsScreen from "./components/ProductScreen/Products"
 
 function App() {
   return (
@@ -8,7 +8,7 @@ function App() {
       <Counter />
       <ProductsScreen />
     </div>
-  );
+  )
 }
 
-export default App;
+export default App

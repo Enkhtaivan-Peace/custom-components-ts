@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState } from "react"
 
-import { useAppSelector, useAppDispatch } from '../redux/hooks';
+import { useAppSelector, useAppDispatch } from "../redux/hooks"
 import {
   decrement,
   increment,
@@ -8,15 +8,15 @@ import {
   incrementAsync,
   incrementIfOdd,
   selectCount,
-} from '../redux/counter/counterSlice';
-import styles from './Counter.module.css';
+} from "../redux/counter/counterSlice"
+import styles from "./Counter.module.css"
 
 export function Counter() {
-  const count = useAppSelector(selectCount);
-  const dispatch = useAppDispatch();
-  const [incrementAmount, setIncrementAmount] = useState('2');
+  const count = useAppSelector(selectCount)
+  const dispatch = useAppDispatch()
+  const [incrementAmount, setIncrementAmount] = useState("2")
 
-  const incrementValue = Number(incrementAmount) || 0;
+  const incrementValue = Number(incrementAmount) || 0
 
   return (
     <div>
@@ -64,5 +64,5 @@ export function Counter() {
         </button>
       </div>
     </div>
-  );
+  )
 }
