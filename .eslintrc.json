@@ -29,10 +29,7 @@
 		"semi": ["error", "never"],
 		"quotes": ["error", "single"],
 		"space-in-parens": ["error", "never"],
-		"array-callback-return": [
-			"error",
-			{"allowImplicit": true, "checkForEach": true}
-		],
+		"array-callback-return": ["error",{"allowImplicit": true, "checkForEach": true}],
 		"constructor-super": "error",
 
 		"no-tabs": ["error", { "allowIndentationTabs": true }],
@@ -56,6 +53,10 @@
 		"class-methods-use-this": "error",
 		"eqeqeq": ["error", "always"],
 		"no-extra-semi": "error"
+	},
+	"globals":{
+		"React": true,
+		"JSX": true
 	},
 	"settings": {
 		"react": {
