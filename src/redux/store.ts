@@ -1,11 +1,11 @@
-import { configureStore, ThunkAction, Action } from "@reduxjs/toolkit"
-import counterReducer from "./counter/counterSlice"
-import productReducer from "./product/productSlice"
+import { configureStore, ThunkAction, Action } from '@reduxjs/toolkit'
+import counterReducer from './counter/counterSlice'
+import productReducer from './product/productSlice'
 export const store = configureStore({
-  reducer: {
-    counter: counterReducer,
-    products: productReducer,
-  },
+    reducer: {
+        counter: counterReducer,
+        productStore: productReducer,
+    },
 })
 
 export type AppDispatch = typeof store.dispatch

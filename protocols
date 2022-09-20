@@ -1,0 +1,5 @@
+npm init @eslint/config
+npm i prettier -D
+npm install --save-dev lint-staged husky
+npm run prepare
+npx husky add .husky/pre-commit "npm lint-staged"
