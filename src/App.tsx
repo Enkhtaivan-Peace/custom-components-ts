@@ -1,13 +1,23 @@
-import React from 'react'
-import { Counter } from './components/Counter'
-import ProductsScreen from './components/ProductScreen/Products'
+import React, { useState } from 'react'
+import { BrowserRouter } from 'react-router-dom'
+import { ThemeProvider } from 'styled-components'
+import GlobalStyle from 'styles/global'
+import { lightTheme } from 'styles/theme'
+import { Counter } from './components/Counter/Counter'
+import Products from './components/ProductScreen/Products'
 
 function App () {
+    const [theme] = useState(lightTheme)
     return (
-        <div className="App">
-            <Counter />
-            <ProductsScreen />
-        </div>
+        <ThemeProvider theme={theme}>
+            <GlobalStyle />
+            <BrowserRouter>
+                <div className="App">
+                    <Counter />
+                    <Products />
+                </div>
+            </BrowserRouter>
+        </ThemeProvider>
     )
 }
 

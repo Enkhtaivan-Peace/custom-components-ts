@@ -2,7 +2,7 @@ import React from 'react'
 import { useAppSelector, useAppDispatch } from '../../redux/hooks'
 import { fetchProducts } from '../../redux/product/productActions'
 import { selectProducts } from '../../redux/product/productSlice'
-const ProductsScreen = () => {
+const Products = () => {
     const { products, } = useAppSelector(selectProducts)
     const dispatch = useAppDispatch()
 
@@ -21,4 +21,4 @@ const ProductsScreen = () => {
     )
 }
 
-export default React.memo(ProductsScreen)
+export default React.memo(Products)
