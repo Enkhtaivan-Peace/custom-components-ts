@@ -29,10 +29,13 @@
 		"semi": ["error", "never"],
 		"quotes": ["error", "single"],
 		"space-in-parens": ["error", "never"],
-		"array-callback-return": ["error",{"allowImplicit": true, "checkForEach": true}],
+		"array-callback-return": [
+			"error",
+			{"allowImplicit": true, "checkForEach": true}
+		],
 		"constructor-super": "error",
 
-		"no-tabs": ["error", { "allowIndentationTabs": true }],
+		"no-tabs": ["error", {"allowIndentationTabs": true}],
 		"no-trailing-spaces": ["error", {"skipBlankLines": true}],
 		"getter-return": "error",
 		"no-compare-neg-zero": "error",
@@ -45,7 +48,7 @@
 		"no-setter-return": "error",
 		"no-template-curly-in-string": "error",
 		"no-unexpected-multiline": "error",
-
+		"no-mixed-spaces-and-tabs": ["error", "smart-tabs"],
 		"arrow-body-style": ["error", "as-needed"],
 		"block-scoped-var": "error",
 		"camelcase": "error",
@@ -54,7 +57,7 @@
 		"eqeqeq": ["error", "always"],
 		"no-extra-semi": "error"
 	},
-	"globals":{
+	"globals": {
 		"React": true,
 		"JSX": true
 	},
