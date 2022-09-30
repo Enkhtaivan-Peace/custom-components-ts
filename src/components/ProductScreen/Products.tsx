@@ -13,10 +13,12 @@ const Products = () => {
     console.log('productStore==', products)
     return (
         <div>
-      ProductsScreen:
+			ProductsScreen:
             <button onClick={getAllProducts}>дараад татаж ав</button>
             {products?.length > 0 &&
-        products.map((product, idx) => <h4 key={idx}>{product?.title}</h4>)}
+				products.map((product, idx) => (
+				    <h4 key={idx}>{product?.title}</h4>
+				))}
         </div>
     )
 }

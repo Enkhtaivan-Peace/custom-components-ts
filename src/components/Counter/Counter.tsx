@@ -26,7 +26,7 @@ export function Counter () {
                     aria-label="Decrement value"
                     onClick={() => dispatch(decrement())}
                 >
-          -
+					-
                 </button>
                 <span className={styles.value}>{count}</span>
                 <button
@@ -34,7 +34,7 @@ export function Counter () {
                     aria-label="Increment value"
                     onClick={() => dispatch(increment())}
                 >
-          +
+					+
                 </button>
             </div>
             <div className={styles.row}>
@@ -48,19 +48,19 @@ export function Counter () {
                     className={styles.button}
                     onClick={() => dispatch(incrementByAmount(incrementValue))}
                 >
-          Add Amount
+					Add Amount
                 </button>
                 <button
                     className={styles.asyncButton}
                     onClick={() => dispatch(incrementAsync(incrementValue))}
                 >
-          Add Async
+					Add Async
                 </button>
                 <button
                     className={styles.button}
                     onClick={() => dispatch(incrementIfOdd(incrementValue))}
                 >
-          Add If Odd
+					Add If Odd
                 </button>
             </div>
         </div>

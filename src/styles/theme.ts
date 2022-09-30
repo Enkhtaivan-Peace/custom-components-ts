@@ -38,9 +38,9 @@ const spacing = {
 }
 
 export interface IDefaultTheme {
-    fontFamily: any
-    fontSize: any
-    spacing: any
+	fontFamily: any
+	fontSize: any
+	spacing: any
 }
 
 const defaultTheme = {

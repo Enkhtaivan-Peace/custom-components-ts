@@ -4,9 +4,9 @@ import { RootState } from '../store'
 import { fetchProducts } from './productActions'
 
 interface IProductState {
-  products: Array<IResProduct>
-  product: IResProduct | {}
-  status: 'idle' | 'loading' | 'failed'
+	products: Array<IResProduct>
+	product: IResProduct | {}
+	status: 'idle' | 'loading' | 'failed'
 }
 const initialProductState: IProductState = {
     products: [],

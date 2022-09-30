@@ -90,22 +90,23 @@ export function Select ({ value, multiple, options, onChange, }: SelectProps) {
             className={styles.container}
         >
             <span className={styles.value}>
-                {
-				    multiple
-                        ? value.map((v) => (
-                            <button key={v.value} onClick={(e) => {
+                {multiple
+                    ? value.map((v) => (
+                        <button
+                            key={v.value}
+                            onClick={(e) => {
                                 e.stopPropagation()
                                 selectOption(v)
                             }}
                             className={styles['option-badge']}
-                            >
-                                {v.label}
-                                <span className={styles['remove-btn']}>
+                        >
+                            {v.label}
+                            <span className={styles['remove-btn']}>
 									&times;
-                                </span>
-                            </button>
+                            </span>
+                        </button>
 					  ))
-                        : value?.label}
+                    : value?.label}
             </span>
             <button
                 onClick={(e) => {

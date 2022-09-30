@@ -5,21 +5,19 @@ const MainRouters = () => {
     const routes = [
         {
             path: '/profile',
-            element: (<ProfilePage />),
+            element: <ProfilePage />,
         },
         {
             path: '/report',
-            element: (<ReportPage />),
+            element: <ReportPage />,
         },
         {
             path: '/',
-            element: (<InsitePage />),
+            element: <InsitePage />,
         }
     ]
     const mainRouters = useRoutes(routes)
-    return (
-        <>{mainRouters}</>
-    )
+    return <>{mainRouters}</>
 }
 
 export default MainRouters

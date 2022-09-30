@@ -5,6 +5,7 @@ import GlobalStyle from 'styles/global'
 import { lightTheme } from 'styles/theme'
 import { Counter } from './components/Counter/Counter'
 import Products from './components/ProductScreen/Products'
+import DragDropList from './components/DragDropList/DragDropList'
 
 function App () {
     const [theme] = useState(lightTheme)
@@ -15,6 +16,7 @@ function App () {
                 <div className="App">
                     <Counter />
                     <Products />
+                    <DragDropList />
                 </div>
             </BrowserRouter>
         </ThemeProvider>
