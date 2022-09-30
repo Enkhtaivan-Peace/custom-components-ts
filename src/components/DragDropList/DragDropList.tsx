@@ -1,39 +1,81 @@
-import React from 'react'
-import { Reorder, motion, AnimatePresence } from 'framer-motion'
+import React, {useCallback} from 'react'
+import {Reorder, AnimatePresence} from 'framer-motion'
 import styled from 'styled-components'
-import { useProducts } from 'redux/product/productHooks'
+// import { useProducts } from 'redux/product/productHooks'
+import Item from './Item'
 
-const Box = styled(motion.div)`
-	background-color: seagreen;
-	margin: 10px;
-	padding: 10px;
-	color: #fff;
-	display: flex;
-	justify-content: center;
+const ListWrapper = styled.div`
+	padding: 20px 0;
+	background-color: #aec4e6;
 `
+export type IList = {
+	id: number
+	value: string
+}
+const initialItems: IList[] = [
+	{id: 1, value: '🍅 Tomato'},
+	{id: 2, value: '🥒 Cucumber'},
+	{id: 3, value: '🧀 Cheese'},
+	{id: 4, value: '🥬 Lettuce'},
+]
 const DragDropList = () => {
-    const [items, setItems] = React.useState<Array<number>>([0, 1, 2, 3])
-    const { products, } = useProducts()
-    React.useEffect(() => {
-        console.log(items)
-    }, [products])
-    return (
-        <AnimatePresence
-            initial={false}
-            exitBeforeEnter={true}
-            onExitComplete={() => null}
-        >
-            <Reorder.Group axis="y" values={items} onReorder={setItems}>
-                <h2>Drag and drop order list:</h2>
-                {items?.length > 0 &&
-					items.map((product: any, idx: number) => (
-					    <Reorder.Item key={idx} value={product}>
-					        <Box>{product}</Box>
-					    </Reorder.Item>
-					))}
-            </Reorder.Group>
-        </AnimatePresence>
-    )
+	const [items, setItems] = React.useState<Array<IList>>(initialItems)
+	// const { products, } = useProducts()
+
+	const handleUp = useCallback(
+		(index: number) => {
+			// console.log(items)
+			const list = [...items]
+			// console.log(items)
+			if (index === 0) return
+			const temp = list[index]
+			list[index] = list[index - 1]
+			list[index - 1] = temp
+			setItems(list)
+			console.log(items)
+
+			console.log('up')
+		},
+		[items]
+	)
+
+	const handleDown = useCallback(
+		(index: number) => {
+			const list = [...items]
+			// console.log(items)
+			if (index === list.length - 1) return
+			const temp = list[index]
+			list[index] = list[index + 1]
+			list[index + 1] = temp
+			setItems(list)
+			console.log(items)
+			console.log('fsdfsfd')
+		},
+		[items]
+	)
+
+	return (
+		<AnimatePresence
+			initial={false}
+			exitBeforeEnter={true}
+			onExitComplete={() => null}
+		>
+			<ListWrapper>
+				<h2>Drag and drop order list:</h2>
+				<Reorder.Group axis="y" values={items} onReorder={setItems}>
+					{items?.length > 0 &&
+						items.map((item: any, idx: number) => (
+							<Item
+								key={idx}
+								item={item}
+								onDown={() => handleDown(idx)}
+								onUp={() => handleUp(idx)}
+							/>
+						))}
+				</Reorder.Group>
+			</ListWrapper>
+		</AnimatePresence>
+	)
 }
 
 export default DragDropList

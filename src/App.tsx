@@ -6,6 +6,7 @@ import { lightTheme } from 'styles/theme'
 import { Counter } from './components/Counter/Counter'
 import Products from './components/ProductScreen/Products'
 import DragDropList from './components/DragDropList/DragDropList'
+import ImperativeExample from 'components/ImperativeHandle/ImperativeExample'
 
 function App () {
     const [theme] = useState(lightTheme)
@@ -17,6 +18,7 @@ function App () {
                     <Counter />
                     <Products />
                     <DragDropList />
+                    <ImperativeExample />
                 </div>
             </BrowserRouter>
         </ThemeProvider>

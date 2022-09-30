@@ -34,7 +34,6 @@
 			{"allowImplicit": true, "checkForEach": true}
 		],
 		"constructor-super": "error",
-
 		"no-tabs": ["error", {"allowIndentationTabs": true}],
 		"no-trailing-spaces": ["error", {"skipBlankLines": true}],
 		"getter-return": "error",
