@@ -1,9 +1,9 @@
 import React from 'react'
-import {motion, Reorder, useMotionValue} from 'framer-motion'
-import {useRaisedShadow} from './useRaisedShadow'
+import { motion, Reorder, useMotionValue } from 'framer-motion'
+import { useRaisedShadow } from './useRaisedShadow'
 import styled from 'styled-components'
-import {AiFillCaretDown, AiFillCaretUp} from 'react-icons/ai'
-import {IList} from './DragDropList'
+import { AiFillCaretDown, AiFillCaretUp } from 'react-icons/ai'
+import { IList } from './DragDropList'
 const ItemCss = styled.div`
 	display: flex;
 	justify-content: space-between;
@@ -21,20 +21,20 @@ interface Props {
 	onUp: () => void
 	onDown: () => void
 }
-const Item = ({item, onUp, onDown}: Props) => {
-	const y = useMotionValue(0)
-	const boxShadow = useRaisedShadow(y)
-	return (
-		<Reorder.Item value={item} id={item + ''} style={{boxShadow, y}}>
-			<ItemCss>
-				{item.value}
-				<OrderBtn>
-					<AiFillCaretUp onClick={onUp} />
-					<AiFillCaretDown onClick={onDown} />
-				</OrderBtn>
-			</ItemCss>
-		</Reorder.Item>
-	)
+const Item = ({ item, onUp, onDown, }: Props) => {
+    const y = useMotionValue(0)
+    const boxShadow = useRaisedShadow(y)
+    return (
+        <Reorder.Item value={item} id={item + ''} style={{ boxShadow, y, }}>
+            <ItemCss>
+                {item.value}
+                <OrderBtn>
+                    <AiFillCaretUp onClick={onUp} />
+                    <AiFillCaretDown onClick={onDown} />
+                </OrderBtn>
+            </ItemCss>
+        </Reorder.Item>
+    )
 }
 
 export default Item
